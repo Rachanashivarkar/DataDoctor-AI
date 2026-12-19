@@ -45,3 +45,50 @@ print("\nDATA VALIDATION REPORT")
 validation_results = validate_data(df)
 
 print(validation_results.to_string(index=False))
+from src.validator import validate_data
+
+validation_report = validate_data(df)
+
+print("\nBUSINESS VALIDATION REPORT")
+print(validation_report.to_string(index=False))
+
+
+from src.risk_engine import (
+    assess_risks,
+    risk_summary,
+    financial_risk_analysis
+)
+
+
+# Business risk assessment
+risk_report = assess_risks(validation_report)
+
+print("\nBUSINESS RISK REPORT")
+
+print(risk_report[
+    [
+        "validation_rule",
+        "severity",
+        "invalid_records",
+        "risk_points"
+    ]
+].to_string(index=False))
+
+
+# Overall risk summary
+summary = risk_summary(risk_report, len(df))
+
+print("\nRISK SUMMARY")
+
+for key, value in summary.items():
+    print(f"{key}: {value}")
+
+
+# Financial discrepancy analysis
+financial_risk = financial_risk_analysis(df)
+
+print("\nFINANCIAL RISK ANALYSIS")
+
+for key, value in financial_risk.items():
+    if key != "affected_transactions":
+        print(f"{key}: {value}")

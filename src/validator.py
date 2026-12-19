@@ -111,5 +111,33 @@ def validate_data(df):
         df["total_amount"].isna(),
         "Critical"
     )
+ # Rule 10: Invalid store names
+    valid_stores = [
+        "Dublin", "Cork", "Galway",
+        "Limerick", "Waterford"
+    ]
+
+    add_result(
+        "Invalid store name",
+        ~df["store"].isin(valid_stores),
+        "Medium"
+    )
+
+    # Rule 11: Invalid payment methods
+    valid_payments = ["Card", "Cash", "Online"]
+
+    add_result(
+        "Invalid payment method",
+        ~df["payment_method"].isin(valid_payments),
+        "Medium"
+    )
+
+    # Rule 12: Missing customer emails
+    add_result(
+        "Missing customer email",
+        df["customer_email"].isna(),
+        "Medium"
+    )
 
     return pd.DataFrame(results)
+   
