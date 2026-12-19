@@ -92,3 +92,51 @@ print("\nFINANCIAL RISK ANALYSIS")
 for key, value in financial_risk.items():
     if key != "affected_transactions":
         print(f"{key}: {value}")
+
+
+from src.privacy import (
+    detect_sensitive_data,
+    mask_sensitive_data,
+    privacy_summary
+)
+
+
+# Detect sensitive customer information
+privacy_report = detect_sensitive_data(df)
+
+print("\nPRIVACY RISK REPORT")
+
+print(privacy_report.to_string(index=False))
+
+
+# Calculate overall privacy exposure
+privacy_results = privacy_summary(df, privacy_report)
+
+print("\nPRIVACY SUMMARY")
+
+for key, value in privacy_results.items():
+    print(f"{key}: {value}")
+
+
+# Create a masked version of the dataset
+# Keep a copy of the original dataset
+original_df = df.copy(deep=True)
+
+# Create a privacy-safe version
+masked_df = mask_sensitive_data(df)
+
+print("\nMASKED DATA PREVIEW")
+
+print(masked_df[
+    [
+        "transaction_id",
+        "customer_id",
+        "customer_email"
+    ]
+].head().to_string(index=False))
+
+
+# Verify that the original dataset remains unchanged
+print("\nORIGINAL DATA PRESERVED")
+
+print(df.equals(original_df))
