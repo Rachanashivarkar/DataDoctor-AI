@@ -140,3 +140,72 @@ print(masked_df[
 print("\nORIGINAL DATA PRESERVED")
 
 print(df.equals(original_df))
+
+
+from src.recommendations import (
+    generate_recommendations,
+    add_privacy_recommendations,
+    prioritise_recommendations,
+    recommendation_summary
+)
+
+
+# Generate recommendations for business risks
+recommendations = generate_recommendations(
+    risk_report
+)
+
+
+# Include privacy-related recommendations
+recommendations = add_privacy_recommendations(
+    recommendations,
+    privacy_report
+)
+
+
+# Arrange recommendations according to priority
+recommendations = prioritise_recommendations(
+    recommendations
+)
+
+
+print("\nINTELLIGENT RECOMMENDATION REPORT")
+
+print(recommendations[
+    [
+        "issue",
+        "affected_records",
+        "priority",
+        "treatment_type",
+        "human_approval"
+    ]
+].to_string(index=False))
+
+
+# Display recommendation summary
+recommendation_results = recommendation_summary(
+    recommendations
+)
+
+print("\nRECOMMENDATION SUMMARY")
+
+for key, value in recommendation_results.items():
+    print(f"{key}: {value}")
+
+
+# Display the five most important recommendations
+print("\nTOP 5 RECOMMENDED ACTIONS")
+
+for index, row in recommendations.head(5).iterrows():
+
+    print(f"\nAction {index + 1}")
+
+    print(f"Issue: {row['issue']}")
+
+    print(f"Priority: {row['priority']}")
+
+    print(f"Business impact: {row['business_impact']}")
+
+    print(f"Recommendation: {row['recommended_action']}")
+
+    print(f"Human approval: {row['human_approval']}")
