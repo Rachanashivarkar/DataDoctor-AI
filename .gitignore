@@ -1,0 +1,24 @@
+@'
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# VS Code settings
+.vscode/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Generated reports
+reports/*.csv
+reports/*.xlsx
+'@ | Set-Content -Encoding ascii .gitignore
